@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Login</title>
+  <link rel="stylesheet" href="1.css">
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="site-logo">
+    <div id="site-logo" class="logo">facebook</div>
+
+    <form id="loginForm" aria-describedby="login-desc">
+      <p id="login-desc" class="sr-only">Log in with your Facebook account.</p>
+
+      <div class="form-group">
+        <label for="email" class="sr-only">Email or phone</label>
+        <input id="email" name="email" type="email" placeholder="Email address or phone number" required autocomplete="username" autofocus>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="sr-only">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="login-btn">Log In</button>
+
+      <div class="forgot-password">
+        <a href="#" id="forgot-link">Forgot password?</a>
+      </div>
+
+      <div class="or-divider">or</div>
+
+      <a href="#" class="create-account" id="create-link">Create new account</a>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) return;
+      
+      alert('Login attempt:\nEmail: ' + email + '\nPassword: ' + password.replace(/./g,'*'));
+    });
+  </script>
+</body>
+</html>
